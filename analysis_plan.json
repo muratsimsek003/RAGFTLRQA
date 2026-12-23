@@ -1,0 +1,10 @@
+{
+ "date_utc": "2026-12-23 20:08:10",
+ "background": "An earlier analysis used a larger collection that contained the TQuAD training file. It suggested the three expectations below. The effect of text preparation on BM25 alone was also seen on TQuAD before this plan was written. Weights, dense retrieval, mixtures and answers on this TQuAD partition had not been computed.",
+ "H1": "With BM25 text split on whitespace, the weight selected on validation questions differs from 0.5 and gives a higher test F1 than equal weighting.",
+ "H2": "Cleaning the BM25 text raises the test F1 of equal weighting.",
+ "H3": "With the cleaned BM25 text, the selected weight gives no higher test F1 than equal weighting.",
+ "cleaned_text": "The BM25 input with the highest validation Recall@1 of its selected mixture with E5.",
+ "primary_measure": "Token F1 of three reader fits, one passage read, 95% bootstrap intervals over document groups, two-sided sign-flip tests on document groups.",
+ "everything_else": "exploratory"
+}

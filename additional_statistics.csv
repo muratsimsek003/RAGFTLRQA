@@ -1,0 +1,160 @@
+section,statistic,estimate,ci_low,ci_high,p
+4.1,whitespace: weight 0 has the most hits alone (% of resamples),3.28,,,
+4.1,whitespace: weight 0.25 has the most hits alone (% of resamples),96.53,,,
+4.1,whitespace: weight 0.5 has the most hits alone (% of resamples),0.0,,,
+4.1,whitespace: weight 0.75 has the most hits alone (% of resamples),0.0,,,
+4.1,whitespace: weight 1 has the most hits alone (% of resamples),0.0,,,
+4.1,"whitespace: lead of 0.25 over 0.5 without one group, minimum (hits)",82.0,,,
+4.1,"whitespace: lead of 0.25 over 0.5 without one group, maximum (hits)",94.0,,,
+4.1,prefix5: weight 0 has the most hits alone (% of resamples),0.0,,,
+4.1,prefix5: weight 0.25 has the most hits alone (% of resamples),11.85,,,
+4.1,prefix5: weight 0.5 has the most hits alone (% of resamples),53.82,,,
+4.1,prefix5: weight 0.75 has the most hits alone (% of resamples),18.93,,,
+4.1,prefix5: weight 1 has the most hits alone (% of resamples),11.39,,,
+4.1,"prefix5: lead of 0.25 over 0.5 without one group, minimum (hits)",-25.0,,,
+4.1,"prefix5: lead of 0.25 over 0.5 without one group, maximum (hits)",-12.0,,,
+4.2,"F1, selected minus equal, whitespace",1.5228,0.2651,2.8693,0.0207
+4.2,"EM, selected minus equal, whitespace",1.063,0.0397,2.1415,
+4.2,"F1, selected minus equal, reader seed 13",1.4783,,,
+4.2,"F1, selected minus equal, reader seed 42",1.4869,,,
+4.2,"F1, selected minus equal, reader seed 123",1.6033,,,
+4.2,"F1, selected minus BM25",6.4055,4.205,8.6108,
+4.2,"F1, selected minus E5",2.9448,1.1492,4.6486,
+4.2,"F1, equal minus E5",1.422,-0.7807,3.5686,
+4.3,"whitespace: same first passage, questions",852.0,,,
+4.3,"whitespace: same first passage, changed first passage",0.0,,,
+4.3,"whitespace: same first passage, hits equal",570.0,,,
+4.3,"whitespace: same first passage, F1 equal",58.3894,,,
+4.3,"whitespace: same first passage, hits selected",570.0,,,
+4.3,"whitespace: same first passage, F1 selected",58.3894,,,
+4.3,"whitespace: only BM25 correct, questions",204.0,,,
+4.3,"whitespace: only BM25 correct, changed first passage",37.0,,,
+4.3,"whitespace: only BM25 correct, hits equal",176.0,,,
+4.3,"whitespace: only BM25 correct, F1 equal",59.0114,,,
+4.3,"whitespace: only BM25 correct, hits selected",139.0,,,
+4.3,"whitespace: only BM25 correct, F1 selected",49.1734,,,
+4.3,"whitespace: only E5 correct, questions",255.0,,,
+4.3,"whitespace: only E5 correct, changed first passage",84.0,,,
+4.3,"whitespace: only E5 correct, hits equal",114.0,,,
+4.3,"whitespace: only E5 correct, F1 equal",35.94,,,
+4.3,"whitespace: only E5 correct, hits selected",182.0,,,
+4.3,"whitespace: only E5 correct, F1 selected",49.3779,,,
+4.3,"whitespace: different, both incorrect, questions",351.0,,,
+4.3,"whitespace: different, both incorrect, changed first passage",115.0,,,
+4.3,"whitespace: different, both incorrect, hits equal",29.0,,,
+4.3,"whitespace: different, both incorrect, F1 equal",19.081,,,
+4.3,"whitespace: different, both incorrect, hits selected",32.0,,,
+4.3,"whitespace: different, both incorrect, F1 selected",22.2467,,,
+4.3,"prefix5: same first passage, questions",989.0,,,
+4.3,"prefix5: same first passage, changed first passage",0.0,,,
+4.3,"prefix5: same first passage, hits equal",657.0,,,
+4.3,"prefix5: same first passage, F1 equal",58.1743,,,
+4.3,"prefix5: same first passage, hits selected",657.0,,,
+4.3,"prefix5: same first passage, F1 selected",58.1743,,,
+4.3,"prefix5: only BM25 correct, questions",260.0,,,
+4.3,"prefix5: only BM25 correct, changed first passage",0.0,,,
+4.3,"prefix5: only BM25 correct, hits equal",201.0,,,
+4.3,"prefix5: only BM25 correct, F1 equal",56.784,,,
+4.3,"prefix5: only BM25 correct, hits selected",201.0,,,
+4.3,"prefix5: only BM25 correct, F1 selected",56.784,,,
+4.3,"prefix5: only E5 correct, questions",168.0,,,
+4.3,"prefix5: only E5 correct, changed first passage",0.0,,,
+4.3,"prefix5: only E5 correct, hits equal",94.0,,,
+4.3,"prefix5: only E5 correct, F1 equal",42.6248,,,
+4.3,"prefix5: only E5 correct, hits selected",94.0,,,
+4.3,"prefix5: only E5 correct, F1 selected",42.6248,,,
+4.3,"prefix5: different, both incorrect, questions",245.0,,,
+4.3,"prefix5: different, both incorrect, changed first passage",0.0,,,
+4.3,"prefix5: different, both incorrect, hits equal",20.0,,,
+4.3,"prefix5: different, both incorrect, F1 equal",22.4281,,,
+4.3,"prefix5: different, both incorrect, hits selected",20.0,,,
+4.3,"prefix5: different, both incorrect, F1 selected",22.4281,,,
+4.3,"F1 gain, high lexical overlap",0.2659,,,
+4.3,"F1 gain, low lexical overlap",2.8342,,,
+4.3,"F1 gain, middle lexical overlap",1.4683,,,
+4.4,"BM25 alone, all questions, whitespace, Recall@1",46.2624,,,
+4.4,"BM25 alone, all questions, whitespace, Recall@5",73.6754,,,
+4.4,"BM25 alone, all questions, punct, Recall@1",54.7064,,,
+4.4,"BM25 alone, all questions, punct, Recall@5",83.3632,,,
+4.4,"BM25 alone, all questions, punct minus whitespace",8.444,6.6497,10.3018,
+4.4,"BM25 alone, punct minus whitespace, without the ten largest groups",8.4563,,,
+4.4,"BM25 alone, all questions, turkish, Recall@1",54.7423,,,
+4.4,"BM25 alone, all questions, turkish, Recall@5",83.6024,,,
+4.4,"BM25 alone, all questions, turkish minus whitespace",8.4798,6.8455,10.1191,
+4.4,"BM25 alone, turkish minus whitespace, without the ten largest groups",8.7957,,,
+4.4,"BM25 alone, all questions, prefix5, Recall@1",58.1749,,,
+4.4,"BM25 alone, all questions, prefix5, Recall@5",86.3413,,,
+4.4,"BM25 alone, all questions, prefix5 minus whitespace",11.9125,10.2616,13.5916,
+4.4,"BM25 alone, prefix5 minus whitespace, without the ten largest groups",12.6623,,,
+4.4,"BM25 alone, all questions, snowball, Recall@1",57.1104,,,
+4.4,"BM25 alone, all questions, snowball, Recall@5",85.5878,,,
+4.4,"BM25 alone, all questions, snowball minus whitespace",10.848,9.2423,12.4654,
+4.4,"BM25 alone, snowball minus whitespace, without the ten largest groups",11.1865,,,
+4.5,"E5, whitespace: BM25 alone minus dense alone",-3.0686,,,
+4.5,"E5, whitespace: weight 0.25 minus 0.5",2.0457,0.3486,3.914,0.0243
+4.5,"E5, punct: BM25 alone minus dense alone",3.6703,,,
+4.5,"E5, punct: weight 0.25 minus 0.5",0.4212,-1.8171,2.7711,0.7638
+4.5,"E5, turkish: BM25 alone minus dense alone",3.6101,,,
+4.5,"E5, turkish: weight 0.25 minus 0.5",0.0602,-1.9036,2.1053,1.0
+4.5,"E5, prefix5: BM25 alone minus dense alone",5.5355,,,
+4.5,"E5, prefix5: weight 0.25 minus 0.5",-1.7449,-3.4483,0.0,0.0704
+4.5,"E5, snowball: BM25 alone minus dense alone",6.438,,,
+4.5,"E5, snowball: weight 0.25 minus 0.5",-1.5644,-2.9466,-0.116,0.053
+4.5,"E5: interaction, whitespace minus punct",1.6245,-0.2123,3.4621,0.1034
+4.5,"E5: interaction, whitespace minus turkish",1.9856,0.2222,3.7857,0.0388
+4.5,"E5: interaction, whitespace minus prefix5",3.7906,1.794,5.8517,0.0004
+4.5,"E5: interaction, whitespace minus snowball",3.6101,2.0155,5.2894,0.0001
+4.5,"BGE, whitespace: BM25 alone minus dense alone",-6.6185,,,
+4.5,"BGE, whitespace: weight 0.25 minus 0.5",3.911,2.144,5.7735,0.0001
+4.5,"BGE, punct: BM25 alone minus dense alone",0.1203,,,
+4.5,"BGE, punct: weight 0.25 minus 0.5",1.2635,-0.636,3.1724,0.2183
+4.5,"BGE, turkish: BM25 alone minus dense alone",0.0602,,,
+4.5,"BGE, turkish: weight 0.25 minus 0.5",1.083,-0.6036,2.7721,0.2437
+4.5,"BGE, prefix5: BM25 alone minus dense alone",1.9856,,,
+4.5,"BGE, prefix5: weight 0.25 minus 0.5",-0.9627,-2.5466,0.556,0.2736
+4.5,"BGE, snowball: BM25 alone minus dense alone",2.8881,,,
+4.5,"BGE, snowball: weight 0.25 minus 0.5",-0.3008,-1.8665,1.2116,0.766
+4.5,"BGE: interaction, whitespace minus punct",2.6474,1.1678,4.1004,0.0011
+4.5,"BGE: interaction, whitespace minus turkish",2.8279,1.3663,4.3206,0.0004
+4.5,"BGE: interaction, whitespace minus prefix5",4.8736,2.9538,6.9114,0.0001
+4.5,"BGE: interaction, whitespace minus snowball",4.2118,2.5078,5.9859,0.0002
+4.5,"E5, whitespace, all questions: weight 0.25 minus 0.5",3.7316,2.7279,4.7371,
+4.5,"E5, punct, all questions: weight 0.25 minus 0.5",0.1914,-0.6289,1.0552,
+4.5,"E5, turkish, all questions: weight 0.25 minus 0.5",0.1316,-0.6102,0.9463,
+4.5,"E5, prefix5, all questions: weight 0.25 minus 0.5",-1.5429,-2.204,-0.8868,
+4.5,"E5, snowball, all questions: weight 0.25 minus 0.5",-0.8492,-1.52,-0.0993,
+4.5,"E5, all questions: interaction, whitespace minus punct",3.5402,2.4984,4.5527,0.0001
+4.5,"E5, all questions: interaction, whitespace minus turkish",3.6,2.4847,4.6979,0.0001
+4.5,"E5, all questions: interaction, whitespace minus prefix5",5.2745,4.2573,6.2967,0.0001
+4.5,"E5, all questions: interaction, whitespace minus snowball",4.5808,3.5181,5.6245,0.0001
+4.7,"F1, prefix equal minus whitespace equal",4.3958,2.5988,6.0858,0.0002
+4.7,"F1, prefix equal minus whitespace selected",2.873,1.2598,4.3311,0.0014
+4.7,"R@1, prefix equal minus whitespace selected",2.9483,0.4,5.2788,0.0289
+4.7,"F1, prefix BM25 alone minus whitespace selected",1.1353,-1.0167,3.1238,0.3102
+4.7,"F1, prefix BM25 alone minus whitespace equal",2.6581,0.6383,4.5777,0.0112
+4.7,"F1, prefix, three passages minus one",3.0558,1.9326,4.1999,0.0001
+4.7,"F1, prefix, five passages minus three",0.1404,-0.2746,0.4984,0.5224
+4.7,"F1, prefix, reranked minus equal",8.7403,6.4207,11.0653,0.0001
+4.7,"R@1, prefix, reranked minus equal",10.1083,6.5172,13.3373,0.0001
+4.7,"F1, reranked, whitespace minus prefix",0.0909,-0.3583,0.7461,0.9283
+5.3,prefix: BM25 or E5 ranks the annotated passage first (%),65.2828,,,
+4.8,test questions on passages new to this study,177.0,,,
+4.8,test questions seen in the earlier collection,1468.0,,,
+4.8,"F1, tuned weight, leave one group out, minimum",1.295,,,
+4.8,"F1, tuned weight, leave one group out, maximum",1.7338,,,
+4.8,"F1, tuned weight, equal weight per group",2.2163,0.2545,4.7253,
+4.8,"F1, tuned weight, groups improved",36.0,,,
+4.8,"F1, tuned weight, groups lowered",18.0,,,
+4.8,"F1, tuned weight, new passages only",1.0512,-1.6663,3.5735,
+4.8,"F1, truncation, leave one group out, minimum",4.1694,,,
+4.8,"F1, truncation, leave one group out, maximum",4.769,,,
+4.8,"F1, truncation, equal weight per group",3.4692,1.195,6.1777,
+4.8,"F1, truncation, groups improved",44.0,,,
+4.8,"F1, truncation, groups lowered",18.0,,,
+4.8,"F1, truncation, new passages only",3.7545,0.1581,7.4764,
+4.9,"XQuAD-TR, BM25 alone, punct minus whitespace",8.4034,6.1615,10.6838,
+4.9,"XQuAD-TR, BM25 alone, turkish minus whitespace",8.0672,5.9278,10.3355,
+4.9,"XQuAD-TR, BM25 alone, prefix5 minus whitespace",16.4706,14.0163,19.0718,
+4.9,"XQuAD-TR, BM25 alone, snowball minus whitespace",14.0336,11.6379,16.7697,
+4.9,"XQuAD-TR F1, tuned minus equal, whitespace",4.2743,3.1804,5.457,
+4.9,"XQuAD-TR F1, prefix equal minus whitespace equal",5.7258,4.4916,7.0113,

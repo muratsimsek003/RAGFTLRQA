@@ -1,323 +1,145 @@
-# Retrieval-Augmented Generation vs Fine-Tuning for Low-Resource Question Answering
+# Text preprocessing and weight selection for hybrid retrieval in Turkish extractive question answering
 
-## Overview
-This repository contains the code and data used in the study **"Retrieval-Augmented Generation vs Fine-Tuning for Low-Resource Question Answering"**. The project provides a controlled comparison between:
+Code and results for the study *Text Preprocessing Before Weight Tuning in Hybrid Retrieval for Turkish Extractive Question Answering* by Murat Şimşek ([ORCID 0000-0002-8648-3693](https://orcid.org/0000-0002-8648-3693)), Department of Artificial Intelligence Engineering, OSTIM Technical University, Ankara, Türkiye.
 
-1. **Fine-tuning** an extractive question answering (QA) model on Turkish QA data, and
-2. **Retrieval-augmented QA** pipelines that first retrieve candidate contexts and then apply the same reader model.
+## What the study asks
 
-The experiments are designed for a **low-resource Turkish question answering setting** and compare three retrieval strategies:
+A search service that passes one passage to an answer extractor needs the right passage in first place. The study mixes normalized BM25 and multilingual E5 scores,
 
-- **BM25** (sparse lexical retrieval)
-- **Dense retrieval** using multilingual sentence embeddings
-- **Hybrid retrieval** combining BM25 and dense similarity scores
-
-The repository is intended to support **reproducibility** of the experiments reported in the manuscript.
-
----
-
-## Repository Contents
-
-- `Retrieval-Augmented Generation vs Fine-Tuning for Low-Resource Question Answering.ipynb`  
-  Main notebook containing data loading, train/validation/test splitting, fine-tuning, retrieval construction, evaluation, and result export.
-
-- `combined_data.json`  
-  SQuAD-style Turkish question answering dataset file used by the notebook.
-
-- `LICENSE`  
-  MIT License.
-
-> Recommended addition: keep this `README.md` file at the repository root so users and reviewers can immediately understand how to run the project.
-
----
-
-## Dataset Information
-The experiments use a **Turkish question answering dataset in SQuAD-like JSON format**. The local file included in this repository is:
-
-- `combined_data.json`
-
-### Original third-party data source
-The dataset used in this study is based on the Turkish reading comprehension / question answering resource commonly referred to as **THQuAD**:
-
-- GitHub source: <https://github.com/okanvk/Turkish-Reading-Comprehension-Question-Answering-Dataset>
-- Associated publication:  
-  Soygazi, F., Çiftçi, O., Kök, U., & Cengiz, S. (2021). *THQuAD: Turkish Historic Question Answering Dataset for Reading Comprehension*. 2021 6th International Conference on Computer Science and Engineering (UBMK), 215–220.  
-  DOI: <https://doi.org/10.1109/UBMK52708.2021.9559013>
-
-### Dataset format
-The notebook expects a SQuAD-style structure similar to the following:
-
-```json
-{
-  "data": [
-    {
-      "title": "...",
-      "paragraphs": [
-        {
-          "context": "...",
-          "qas": [
-            {
-              "question": "...",
-              "answers": [
-                {
-                  "text": "...",
-                  "answer_start": 123
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ]
-}
+```
+S(q, d) = α · BM25(q, d) + (1 − α) · E5(q, d),
 ```
 
-### Notes on the included data file
-- The notebook reads data from `combined_data.json`.
-- The file should be UTF-8 encoded.
-- For journal submission and reviewer accessibility, all comments, metadata notes, and descriptive text inside shared data files should be in **English**.
+selects the BM25 weight α on validation questions with passage identifiers only, and compares it with equal weighting (α = 0.5) on unseen documents. Three Turkish BERT readers extract the answers. The study then asks whether the gain of the tuned weight remains when the BM25 text is prepared better.
 
----
+## Main results
 
-## Code Information
-The main implementation is in the Jupyter notebook:
+Data: TQuAD, 8361 questions on 2058 passages. Test set: 1662 questions from 109 document groups. F1 values are means over three reader seeds. Gains are measured against the first row, with 95% bootstrap intervals over document groups.
 
-- `Retrieval-Augmented Generation vs Fine-Tuning for Low-Resource Question Answering.ipynb`
+| System | Recall@1 (%) | Token F1 (%) | F1 gain (95% CI) |
+|---|---|---|---|
+| Equal weighting, BM25 text split on whitespace | 53.49 | 46.72 | |
+| Tuned weight (α = 0.25), same text | 55.54 | 48.24 | +1.52 (0.27 to 2.87) |
+| Equal weighting, words truncated to five characters | 58.48 | 51.12 | +4.40 (2.60 to 6.09) |
+| Truncated text, reader compares three passages | | 54.17 | +7.45 (5.67 to 9.21) |
+| Truncated text, 20 passages reranked by a cross-encoder | 68.59 | 59.86 | +13.14 (10.46 to 15.70) |
 
-### What the notebook does
-The notebook performs the following steps:
+- **The gain of the tuned weight depended on the text.** With truncated text the same rule returned equal weighting. The advantage of the weight 0.25 over 0.5 was 3.79 Recall@1 points larger with the whitespace split than with truncation (1.79 to 5.85).
+- **Tuning can do harm with few labels.** With truncated text and 40 to 150 labeled questions, the selected weight lowered Recall@1 in about half of the draws.
+- **Reranking removed the effect of the text.** After reranking, the two BM25 inputs ended within 0.1 F1 points of each other.
 
-1. Mounts Google Drive in Google Colab.
-2. Loads the Turkish QA dataset from `combined_data.json`.
-3. Splits the data into **train / validation / test** subsets.
-4. Fine-tunes a Turkish BERT extractive QA reader.
-5. Builds three retrieval settings:
-   - BM25
-   - Dense retrieval
-   - Hybrid retrieval
-6. Evaluates all systems using:
-   - **Exact Match (EM)**
-   - **Token-level F1**
-   - **Recall@1** and **Recall@5** for retrieval-based pipelines
-7. Exports result files such as:
-   - `final_results.csv`
-   - `qualitative_examples.csv`
+Three expectations were written to `results/analysis_plan.json` before any mixture or answer on these partitions was computed. All three held.
 
-### Core models used
-- **Reader model:** `dbmdz/bert-base-turkish-cased`
-- **Dense retriever:** `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`
+## Repository contents
 
-### Main experimental settings currently used in the notebook
-- Random seed: `42`
-- Max sequence length: `384`
-- Document stride: `128`
-- Top-k retrieved contexts: `5`
-- Learning rate: `3e-5`
-- Batch size: `8`
-- Number of training epochs: `2`
-- Hybrid retrieval weight: `alpha = 0.5`
+```
+README.md, LICENSE, CITATION.cff, requirements.txt
+notebooks/tquad_experiment.ipynb         the whole experiment (GPU)
+scripts/additional_statistics.py         further statistics of the paper, from results/ (CPU, seconds)
+scripts/draw_figures.py                  Figures 2 to 5, from results/ (CPU, seconds)
+scripts/bm25_inputs_and_languages.py     BM25 alone, Table 5 and Table A3 (CPU, under a minute)
+results/                                 all result files, listed below
+```
 
----
+**Files of earlier work.** `combined_data.json` and the notebooks in the root folder belong to earlier analyses. The study described here does not use them. `combined_data.json` joins the TQuAD training file with other question records, some of unrecorded origin. It served only to mark the test questions that had been part of the earlier analysis (`results/test_questions_in_earlier_collection.csv`).
 
-## Data Preprocessing
-The preprocessing steps applied in the notebook are intentionally lightweight:
+## Data
 
-1. The SQuAD-style JSON file is parsed into flat QA examples.
-2. Examples without answers are skipped.
-3. Context, question, answer text, and answer start positions are extracted.
-4. Text normalization is applied during evaluation:
-   - lowercasing
-   - stripping leading/trailing whitespace
-   - collapsing repeated whitespace
-5. Contexts from the **training partition only** are used as the retrieval corpus in order to avoid test-set leakage.
+The experiment uses [TQuAD](https://github.com/TQuad/turkish-nlp-qa-dataset), a Turkish reading comprehension dataset on Turkish and Islamic science history. The notebook downloads both files and checks their SHA-256 digests. The texts are not redistributed here.
 
-No additional stemming, lemmatization, or external linguistic preprocessing is applied in the current implementation.
+1. The training file (8308 records) and the development file (892 records) are joined, because 74 of the 255 development passages occur unchanged in the training file.
+2. The first record of each combination of passage, question and answer is kept. This removes 839 duplicates.
+3. Articles with the same title, a shared passage or a near-duplicate passage form one document group.
+4. Each group is assigned to a partition by a hash of its first title. The code alone reproduces the partitions.
 
----
+| Partition | Questions | Document groups | Passages |
+|---|---|---|---|
+| Training | 4678 | 271 | 1119 |
+| Validation | 2021 | 96 | 467 |
+| Test | 1662 | 109 | 472 |
 
-## Methodology Summary
-This repository implements a **controlled comparison** between fine-tuning and retrieval-augmented question answering.
+[XQuAD](https://github.com/google-deepmind/xquad) is used as an external collection and is downloaded from its own repository.
 
-### Fine-tuning setup
-A Turkish BERT model is fine-tuned for extractive QA using supervised question-answer pairs. In this setting, the model receives the **gold context** associated with each question.
+## How to run
 
-### Retrieval-augmented setup
-For retrieval-augmented QA, the system first retrieves candidate contexts from the training corpus and then applies the same QA reader to the top-ranked contexts.
-
-Three retrieval methods are compared:
-
-- **BM25:** lexical retrieval baseline
-- **Dense retrieval:** semantic retrieval using sentence embeddings
-- **Hybrid retrieval:** weighted combination of BM25 and dense retrieval scores
-
-### Evaluation procedure
-The study is evaluated using a held-out test set and reports:
-
-- **Exact Match (EM)**
-- **F1 score**
-- **Recall@1**
-- **Recall@5**
-
-This design allows the project to measure both:
-- end-to-end answer quality, and
-- the effect of retrieval quality on downstream QA performance.
-
----
-
-## Requirements
-The notebook was written for a **Python / Google Colab** workflow.
-
-### Required Python packages
-The notebook installs missing dependencies automatically, but the core packages are:
-
-- `python>=3.9`
-- `torch`
-- `transformers`
-- `datasets`
-- `sentence-transformers`
-- `rank-bm25`
-- `scikit-learn`
-- `pandas`
-- `numpy`
-
-### Recommended environment
-- Google Colab or a local Python environment with notebook support
-- CUDA-enabled GPU is recommended for faster fine-tuning, but CPU execution is possible for smaller-scale testing
-
-### Optional installation command
-If you want to install dependencies manually, you can use:
+**Check the reported statistics (no model, no download)**
 
 ```bash
-pip install torch transformers datasets sentence-transformers rank-bm25 scikit-learn pandas numpy
+pip install -r requirements.txt
+python scripts/additional_statistics.py
+python scripts/draw_figures.py figures
 ```
 
----
-
-## Usage Instructions
-
-### Option A — Run in Google Colab (recommended)
-1. Clone or download this repository.
-2. Upload `combined_data.json` to your Google Drive.
-3. Open the notebook in Google Colab.
-4. Update the dataset path if needed. The notebook currently expects:
-
-```python
-DATA_PATH = r"/content/drive/MyDrive/Murat_Calisma/lokalize_hibrit/combined_data.json"
-```
-
-5. Run all notebook cells in order.
-6. Review the output metrics and exported result files.
-
-### Option B — Run locally
-1. Clone the repository:
+**BM25 results (CPU, downloads TQuAD and XQuAD)**
 
 ```bash
-git clone https://github.com/muratsimsek003/Retrieval-Augmented-Generation-vs-Fine-Tuning-for-Low-Resource-Question-Answering.git
-cd Retrieval-Augmented-Generation-vs-Fine-Tuning-for-Low-Resource-Question-Answering
+python scripts/bm25_inputs_and_languages.py data
 ```
 
-2. Install the required packages.
-3. Edit the `DATA_PATH` variable in the notebook so it points to your local `combined_data.json` file.
-4. Run the notebook using Jupyter Notebook or JupyterLab.
+**Whole experiment (GPU)**
 
----
+Open `notebooks/tquad_experiment.ipynb` in Google Colab, choose a GPU runtime and select *Run all*. Results, embeddings and trained readers are written to `MyDrive/turkish_hybrid_retrieval_tquad`. The reported run used an NVIDIA A100 GPU, Python 3.13.18, PyTorch 2.14.1, Transformers 4.57.6 and Sentence Transformers 5.7.0. On other hardware the retrained readers can differ slightly.
 
-## Expected Outputs
-After a successful run, the workflow generates summary outputs such as:
+## Models
 
-- `final_results.csv` — main quantitative results
-- `qualitative_examples.csv` — example predictions for qualitative analysis
+| Role | Model | Revision |
+|---|---|---|
+| Dense encoder | [`intfloat/multilingual-e5-base`](https://huggingface.co/intfloat/multilingual-e5-base) | `d12875059715` |
+| Second dense encoder | [`BAAI/bge-m3`](https://huggingface.co/BAAI/bge-m3) | `5617a9f61b02` |
+| Dense baseline | [`paraphrase-multilingual-MiniLM-L12-v2`](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) | `e8f8c211226b` |
+| Reranker | [`BAAI/bge-reranker-v2-m3`](https://huggingface.co/BAAI/bge-reranker-v2-m3) | `953dc6f6f85a` |
+| Reader | [`dbmdz/bert-base-turkish-cased`](https://huggingface.co/dbmdz/bert-base-turkish-cased), fine-tuned with seeds 13, 42 and 123 | `b6e1de16c983` |
 
-You may also save additional figures, tables, or trained checkpoints depending on your execution environment.
+Reader settings: 384 tokens, stride 128, batch size 8, learning rate 3e-5, weight decay 0.01, two epochs, checkpoint with the lowest validation loss. BM25 settings: `rank-bm25` 0.2.2 with k1 = 1.5, b = 0.75, epsilon = 0.25.
 
----
+## Result files
 
-## Reproducibility Notes
-To improve reproducibility:
+| File in `results/` | Content |
+|---|---|
+| `analysis_plan.json` | the three expectations with the date of their record |
+| `question_partitions.csv` | identifier, partition, document group, title, passage and question digests of all 8361 questions |
+| `index_passages.csv.gz` | SHA-256 digests of the 2058 passages |
+| `A_selection.csv` | validation and test hits of the five weights |
+| `B_tokenizer_by_encoder.csv` | weight selection for five BM25 inputs and two dense encoders |
+| `C_learning_curve.csv` | weight selection with 3 to 160 labeled document groups |
+| `D_fusion_methods.csv` | ranking results of all fusion rules and the reranker |
+| `E_reader.csv`, `E2_selection_by_f1.csv` | exact match and F1 of all systems, weight selection by validation F1 |
+| `F_relevance_credit.csv` | near-duplicate and answer-string credit |
+| `G_xquad_tr.csv` | transfer to XQuAD-TR |
+| `H_question_profiles.csv` | results by question type and lexical overlap |
+| `additional_statistics.csv` | output of `additional_statistics.py`: interaction tests, direct comparisons, sensitivity checks |
+| `xquad_languages_bm25.csv` | BM25 with and without punctuation in ten languages |
+| `test_per_question.csv.gz` | rank, first passage, exact match and F1 of every test question under every system |
+| `test_question_profile.csv.gz`, `xquad_per_question.csv.gz` | question types and overlap, XQuAD-TR results by question |
+| `test_questions_in_earlier_collection.csv` | whether a test question or its passage was part of the earlier analysis |
+| `predictions.csv.gz` | answers of the three readers, with the reference answer |
+| `rank_cubes.npz` | rank of the annotated passage for each weight, BM25 input and encoder |
+| `summary.json` | versions, model revisions, training logs and all tables in one file |
 
-- Keep the random seed fixed (`SEED = 42`).
-- Use the same dataset file version for all runs.
-- Keep train/validation/test splitting consistent.
-- Do not retrieve from validation or test contexts.
-- Document the execution environment used for the final reported results (OS, CPU/GPU, RAM, package versions).
+Names used in these files: `whitespace`, `punct`, `turkish`, `prefix5` and `snowball` are the five BM25 inputs. `raw` marks systems with the whitespace split, `clean` systems with the five-character prefix. `d_raw` and `d_clean` are differences from equal weighting with that input. Question identifiers such as `train-00042` give the file of TQuAD and the position of the record in it, counted from zero.
 
-For journal submission, it is also recommended to add:
+## Evaluation
 
-- a `requirements.txt` file with pinned package versions,
-- a release tag or archived version of the repository,
-- and, if available, supplementary output files used in the manuscript.
-
----
-
-## Limitations
-This repository reflects the implementation used for the study, but several limitations should be noted:
-
-- Package versions are not pinned in a separate `requirements.txt` file yet.
-- The notebook is currently optimized for a Colab-based workflow.
-- The data path is hard-coded and should be edited before reuse.
-- Retrieval is evaluated on the available corpus only; performance may differ with alternative corpora or broader document collections.
-- The repository currently contains one notebook rather than a modular Python package.
-
----
-
-## Citation
-If you use this repository, please cite both the dataset source and the corresponding study.
-
-### Dataset citation
-```bibtex
-@inproceedings{soygazi2021thquad,
-  author    = {Soygazi, Fatih and Çiftçi, Okan and Kök, Uğur and Cengiz, Soner},
-  title     = {THQuAD: Turkish Historic Question Answering Dataset for Reading Comprehension},
-  booktitle = {2021 6th International Conference on Computer Science and Engineering (UBMK)},
-  pages     = {215--220},
-  year      = {2021},
-  doi       = {10.1109/UBMK52708.2021.9559013}
-}
-```
-
-### Repository / manuscript citation
-Please add the final article citation here after publication.
-
-```bibtex
-@article{simsek2026ragft,
-  title   = {Retrieval-Augmented Generation vs Fine-Tuning for Low-Resource Question Answering},
-  author  = {Simsek, Murat},
-  journal = {PeerJ Computer Science},
-  year    = {2026},
-  note    = {Under review at the time of repository preparation}
-}
-```
-
----
+- **Recall@k:** share of questions whose annotated passage is among the first k results. A passage is identified by the SHA-256 digest of its exact text.
+- **Exact match and token F1:** computed after casefolding and whitespace normalization, with punctuation kept, against the first reference answer.
+- **Intervals:** percentile bootstrap over document groups. All questions and reader seeds of a group are resampled together.
 
 ## License
-This repository is distributed under the **MIT License**. See the `LICENSE` file for details.
 
----
+- **Code** (notebook and scripts): MIT, see `LICENSE`.
+- **Result files:** CC BY 4.0. Question titles, reference answers and extracted answers come from TQuAD and stay under the terms of their source. The TQuAD repository states no license.
+- **XQuAD:** CC BY-SA 4.0, not redistributed here.
 
-## Contribution Guidelines
-Contributions that improve reproducibility and clarity are welcome. Useful contributions include:
+## Sources
 
-- improving documentation,
-- translating remaining non-English comments into English,
-- adding `requirements.txt`,
-- modularizing the notebook into reusable scripts,
-- and reporting issues related to reproducibility.
+- TQuAD: https://github.com/TQuad/turkish-nlp-qa-dataset
+- XQuAD: https://github.com/google-deepmind/xquad
+  Artetxe, M.; Ruder, S.; Yogatama, D. On the Cross-lingual Transferability of Monolingual Representations. ACL 2020, 4623–4637. https://doi.org/10.18653/v1/2020.acl-main.421
 
-If you contribute, please:
+## Citation
 
-1. fork the repository,
-2. create a feature branch,
-3. commit clear changes,
-4. and submit a pull request with a concise explanation.
-
----
+The manuscript is not published yet. Until then, please cite this repository with the entry in `CITATION.cff`.
 
 ## Contact
-For questions about the repository or the study, please contact:
 
-**Murat Simsek**  
-Department of Artificial Intelligence Engineering  
-Ostim Technical University, Ankara, Türkiye  
-Email: `murat.simsek@ostimteknik.edu.tr`
+Murat Şimşek, murat.simsek@ostimteknik.edu.tr

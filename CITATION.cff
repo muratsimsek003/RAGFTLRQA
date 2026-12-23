@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite this repository and the TQuAD dataset."
+type: software
+title: "Text preprocessing and weight selection for hybrid retrieval in Turkish extractive question answering: code and results"
+version: 1.0.0
+authors:
+  - family-names: "Şimşek"
+    given-names: "Murat"
+    orcid: "https://orcid.org/0000-0002-8648-3693"
+    affiliation: "OSTIM Technical University"
+    email: "murat.simsek@ostimteknik.edu.tr"
+repository-code: "https://github.com/muratsimsek003/RAGFTLRQA"
+license: MIT
+keywords:
+  - hybrid retrieval
+  - Turkish question answering
+  - BM25
+  - dense retrieval
+  - score fusion
+  - text preprocessing
+references:
+  - type: data
+    title: "TQuAD: Turkish NLP question answering dataset"
+    authors:
+      - name: "TQuAD contributors"
+    url: "https://github.com/TQuad/turkish-nlp-qa-dataset"
