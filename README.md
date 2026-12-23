@@ -1,47 +1,69 @@
-# Text preprocessing and weight selection for hybrid retrieval in Turkish extractive question answering
+# Lexical preprocessing and fusion weight in hybrid retrieval for Turkish extractive question answering
 
 Code and results for the study *Text Preprocessing Before Weight Tuning in Hybrid Retrieval for Turkish Extractive Question Answering* by Murat Şimşek ([ORCID 0000-0002-8648-3693](https://orcid.org/0000-0002-8648-3693)), Department of Artificial Intelligence Engineering, OSTIM Technical University, Ankara, Türkiye.
 
 ## What the study asks
 
-A search service that passes one passage to an answer extractor needs the right passage in first place. The study mixes normalized BM25 and multilingual E5 scores,
+A search service that passes one passage to an answer extractor needs the right passage in first place. The study mixes normalized BM25 and dense scores,
 
 ```
-S(q, d) = α · BM25(q, d) + (1 − α) · E5(q, d),
+S(q, d) = α · BM25(q, d) + (1 − α) · E(q, d),
 ```
 
-selects the BM25 weight α on validation questions with passage identifiers only, and compares it with equal weighting (α = 0.5) on unseen documents. Three Turkish BERT readers extract the answers. The study then asks whether the gain of the tuned weight remains when the BM25 text is prepared better.
+selects the BM25 weight α on validation questions with passage identifiers only, and compares it with equal weighting (α = 0.5) on unseen documents. Three Turkish BERT readers extract the answers. The main question is how the preparation of the BM25 text changes the gain from tuning the weight.
 
 ## Main results
 
-Data: TQuAD, 8361 questions on 2058 passages. Test set: 1662 questions from 109 document groups. F1 values are means over three reader seeds. Gains are measured against the first row, with 95% bootstrap intervals over document groups.
+Data: TQuAD, 8361 questions on 2058 passages. Test set: 1662 questions from 109 document groups. F1 values are means over three reader seeds, intervals are 95% bootstrap intervals over document groups.
+
+**Weight 0.25 minus weight 0.5, token F1 in points**
+
+| BM25 text | E5 | BGE-M3 |
+|---|---|---|
+| Split on whitespace | +1.52 (0.27 to 2.87) | +3.61 (2.40 to 4.91) |
+| Words truncated to five characters | −0.97 (−2.17 to 0.24) | −0.05 (−1.18 to 1.09) |
+| **Interaction (first row minus second)** | **+2.50 (1.03 to 3.94)** | **+3.66 (2.36 to 4.97)** |
+
+The interaction appeared again on XQuAD-TR: 3.91 points with E5 (2.84 to 5.11) and 3.67 with BGE-M3 (2.39 to 5.07).
+
+**Gains over equal weighting on whitespace-split text (E5)**
 
 | System | Recall@1 (%) | Token F1 (%) | F1 gain (95% CI) |
 |---|---|---|---|
 | Equal weighting, BM25 text split on whitespace | 53.49 | 46.72 | |
 | Tuned weight (α = 0.25), same text | 55.54 | 48.24 | +1.52 (0.27 to 2.87) |
+| Equal weighting, punctuation removed | 55.90 | 49.68 | +2.96 (1.32 to 4.52) |
 | Equal weighting, words truncated to five characters | 58.48 | 51.12 | +4.40 (2.60 to 6.09) |
 | Truncated text, reader compares three passages | | 54.17 | +7.45 (5.67 to 9.21) |
 | Truncated text, 20 passages reranked by a cross-encoder | 68.59 | 59.86 | +13.14 (10.46 to 15.70) |
 
-- **The gain of the tuned weight depended on the text.** With truncated text the same rule returned equal weighting. The advantage of the weight 0.25 over 0.5 was 3.79 Recall@1 points larger with the whitespace split than with truncation (1.79 to 5.85).
+- **The selection adds uncertainty.** When the weight is selected again in every bootstrap replicate, the F1 interval of the tuned weight on whitespace-split text includes zero (−0.49 to 2.86).
 - **Tuning can do harm with few labels.** With truncated text and 40 to 150 labeled questions, the selected weight lowered Recall@1 in about half of the draws.
-- **Reranking removed the effect of the text.** After reranking, the two BM25 inputs ended within 0.1 F1 points of each other.
+- **Reranking left little of the effect of the text.** After reranking 20 passages, truncation was still 0.69 F1 points better than the whitespace split with equal weights (0.27 to 1.17), and 0.15 points with the weight 0.25 (−0.12 to 0.42).
 
-Three expectations were written to `results/analysis_plan.json` before any mixture or answer on these partitions was computed. All three held.
+## Status of the analyses
+
+Three expectations were written to `analysis_plan.json` before any mixture or answer on these partitions was computed. The first two held. The third held by construction, because the rule returned equal weighting for the truncated text. The F1 interaction, the intervals with repeated selection, the reranking design, the fixed weights on XQuAD-TR and the diagnostics were added after the first results were known. Their questions are in `extra_analysis_plan.json`. Of the 1662 test questions, 1468 had been part of an earlier analysis.
 
 ## Repository contents
 
 ```
 README.md, LICENSE, CITATION.cff, requirements.txt
-notebooks/tquad_experiment.ipynb         the whole experiment (GPU)
-scripts/additional_statistics.py         further statistics of the paper, from results/ (CPU, seconds)
-scripts/draw_figures.py                  Figures 2 to 5, from results/ (CPU, seconds)
-scripts/bm25_inputs_and_languages.py     BM25 alone, Table 5 and Table A3 (CPU, under a minute)
-results/                                 all result files, listed below
+tquad_experiment.ipynb           the experiment (GPU)
+tquad_added_analyses.ipynb       the added analyses, run after the first notebook (GPU)
+additional_statistics.py         further statistics of the paper, from the result files (CPU, seconds)
+draw_figures.py                  Figures 2 to 5, from the result files (CPU, seconds)
+bm25_inputs_and_languages.py     BM25 alone, Table 6 and Table A3 (CPU, under a minute)
+*.csv, *.csv.gz, *.npz, *.json   result files, listed below
 ```
 
-**Files of earlier work.** `combined_data.json` and the notebooks in the root folder belong to earlier analyses. The study described here does not use them. `combined_data.json` joins the TQuAD training file with other question records, some of unrecorded origin. It served only to mark the test questions that had been part of the earlier analysis (`results/test_questions_in_earlier_collection.csv`).
+**Files of earlier work.** `combined_data.json` and the other three notebooks belong to earlier analyses. The study described here does not use them:
+
+- `Retrieval-Augmented Generation vs Fine-Tuning for Low-Resource Question Answering.ipynb`
+- `Turkish_QA_Clean_Final_Colab_v3_2_Fixed (1).ipynb`
+- `Turkish_QA_Clean_Colab_v3_3_85 (1).ipynb`
+
+`combined_data.json` joins the TQuAD training file with other question records, some of unrecorded origin. It served only to mark the test questions that had been part of the earlier analysis (`test_questions_in_earlier_collection.csv`).
 
 ## Data
 
@@ -66,19 +88,22 @@ The experiment uses [TQuAD](https://github.com/TQuad/turkish-nlp-qa-dataset), a 
 
 ```bash
 pip install -r requirements.txt
-python scripts/additional_statistics.py
-python scripts/draw_figures.py figures
+python additional_statistics.py
+python draw_figures.py figures
 ```
 
 **BM25 results (CPU, downloads TQuAD and XQuAD)**
 
 ```bash
-python scripts/bm25_inputs_and_languages.py data
+python bm25_inputs_and_languages.py data
 ```
 
-**Whole experiment (GPU)**
+**Experiment and added analyses (GPU)**
 
-Open `notebooks/tquad_experiment.ipynb` in Google Colab, choose a GPU runtime and select *Run all*. Results, embeddings and trained readers are written to `MyDrive/turkish_hybrid_retrieval_tquad`. The reported run used an NVIDIA A100 GPU, Python 3.13.18, PyTorch 2.14.1, Transformers 4.57.6 and Sentence Transformers 5.7.0. On other hardware the retrained readers can differ slightly.
+1. Open `tquad_experiment.ipynb` in Google Colab, choose a GPU runtime and select *Run all*. Results, embeddings and trained readers are written to `MyDrive/turkish_hybrid_retrieval_tquad`.
+2. Then run `tquad_added_analyses.ipynb` with the same account. It reuses the saved readers and embeddings and stops if the ranks differ from the first run.
+
+The reported runs used an NVIDIA A100 GPU, Python 3.13.18, PyTorch 2.14.1, Transformers 4.57.6 and Sentence Transformers 5.7.0. On other hardware the retrained readers can differ slightly.
 
 ## Models
 
@@ -94,7 +119,7 @@ Reader settings: 384 tokens, stride 128, batch size 8, learning rate 3e-5, weigh
 
 ## Result files
 
-| File in `results/` | Content |
+| File | Content |
 |---|---|
 | `analysis_plan.json` | the three expectations with the date of their record |
 | `question_partitions.csv` | identifier, partition, document group, title, passage and question digests of all 8361 questions |
@@ -107,7 +132,7 @@ Reader settings: 384 tokens, stride 128, batch size 8, learning rate 3e-5, weigh
 | `F_relevance_credit.csv` | near-duplicate and answer-string credit |
 | `G_xquad_tr.csv` | transfer to XQuAD-TR |
 | `H_question_profiles.csv` | results by question type and lexical overlap |
-| `additional_statistics.csv` | output of `additional_statistics.py`: interaction tests, direct comparisons, sensitivity checks |
+| `additional_statistics.csv` | output of `additional_statistics.py`: direct comparisons, sensitivity checks, interactions in Recall@1 and F1 |
 | `xquad_languages_bm25.csv` | BM25 with and without punctuation in ten languages |
 | `test_per_question.csv.gz` | rank, first passage, exact match and F1 of every test question under every system |
 | `test_question_profile.csv.gz`, `xquad_per_question.csv.gz` | question types and overlap, XQuAD-TR results by question |
@@ -115,6 +140,22 @@ Reader settings: 384 tokens, stride 128, batch size 8, learning rate 3e-5, weigh
 | `predictions.csv.gz` | answers of the three readers, with the reference answer |
 | `rank_cubes.npz` | rank of the annotated passage for each weight, BM25 input and encoder |
 | `summary.json` | versions, model revisions, training logs and all tables in one file |
+
+Files of the added analyses:
+
+| File | Content |
+|---|---|
+| `extra_analysis_plan.json` | the questions of the added analyses with the date of their record |
+| `A1_f1_all_inputs_weights.csv` | Recall, exact match and F1 for five BM25 inputs, five weights and two dense encoders |
+| `A2_advantage_interaction.csv` | weight 0.25 minus 0.5 for every input, and the interaction with the input |
+| `A3_text_preparation.csv` | direct comparisons of the BM25 inputs at fixed weights |
+| `B_selection_inclusive.csv` | intervals that repeat the weight selection |
+| `C1_reranking_grid.csv`, `C2_reranking_contrasts.csv` | reranking with input and weight varied separately |
+| `D1_xquad_all_weights.csv`, `D2_xquad_contrasts.csv` | XQuAD-TR with all fixed weights |
+| `E1_diagnostics.csv`, `E1_diagnostics_per_question.csv.gz` | matched terms, zero scores, overlap of the lists and margins |
+| `E2_zscore.csv` | mixtures of z-scores |
+| `extra_test_per_question.csv.gz`, `extra_xquad_per_question.csv.gz` | results by question for the added analyses |
+| `extra_summary.json` | versions, model revisions and response time of the reranker |
 
 Names used in these files: `whitespace`, `punct`, `turkish`, `prefix5` and `snowball` are the five BM25 inputs. `raw` marks systems with the whitespace split, `clean` systems with the five-character prefix. `d_raw` and `d_clean` are differences from equal weighting with that input. Question identifiers such as `train-00042` give the file of TQuAD and the position of the record in it, counted from zero.
 

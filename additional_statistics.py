@@ -1,15 +1,16 @@
 """Statistics of the paper that go beyond the tables written by the notebook.
 
-Usage:  python scripts/additional_statistics.py            (from the repository root)
+Usage:  python additional_statistics.py
 Needs:  numpy pandas
-Reads:  results/   Writes: results/additional_statistics.csv
+Reads the result files of both notebooks (in results/ or next to this script). Writes additional_statistics.csv there.
 No model and no question text is needed. All intervals are 95% percentile intervals from 10,000
 bootstrap draws over document groups; p values come from two-sided sign-flip tests on document groups.
 """
 from pathlib import Path
 import numpy as np, pandas as pd
 
-R = Path(__file__).resolve().parents[1]/'results'
+HERE = Path(__file__).resolve().parent
+R = next(p for p in (HERE.parent/'results', HERE/'results', HERE) if (p/'question_partitions.csv').exists())   # results/ or the folder of this script
 SEEDS = (13, 42, 123)
 INPUTS = ['whitespace', 'punct', 'turkish', 'prefix5', 'snowball']
 
@@ -94,6 +95,42 @@ for nm, x in (('tuned weight', sel-eq), ('truncation', pre-eq)):
 X = Groups(xq.group)
 for l in INPUTS[1:]: put('4.9', f'XQuAD-TR, BM25 alone, {l} minus whitespace', 100.*(xq[f'{l}|bm25']-xq['whitespace|bm25']).to_numpy(), X)
 put('4.9', 'XQuAD-TR F1, tuned minus equal, whitespace', 100*(xq['whitespace|selected|f1']-xq['whitespace|equal|f1']).to_numpy(), X); put('4.9', 'XQuAD-TR F1, prefix equal minus whitespace equal', 100*(xq['prefix5|equal|f1']-xq['whitespace|equal|f1']).to_numpy(), X)
+
+# Added analyses: fixed weights with all BM25 inputs, reranking with separate factors, XQuAD-TR
+ex = pd.read_csv(R/'extra_test_per_question.csv.gz').copy(); xx = pd.read_csv(R/'extra_xquad_per_question.csv.gz').copy(); assert (ex.id == q.id).all()
+f1 = lambda l, d, a: 100*np.mean([ex[f'{l}|{d}|{a}#f1_{k}'] for k in SEEDS], 0)
+hit = lambda l, d, a: 100.*(ex[f'{l}|{d}|{a}#rank'] == 1).to_numpy()
+rf = lambda l, a: 100*np.mean([ex[f'rerank|{l}|{a}#f1_{k}'] for k in SEEDS], 0); rh = lambda l, a: 100.*(ex[f'rerank|{l}|{a}#rank'] == 1).to_numpy()
+xf = lambda l, d, a: 100.*xx[f'{l}|{d}|{a}#f1'].to_numpy(); xh = lambda l, d, a: 100.*xx[f'{l}|{d}|{a}#hit'].to_numpy()
+inter = lambda f, l, d: (f('whitespace', d, .25)-f('whitespace', d, .5)) - (f(l, d, .25)-f(l, d, .5))
+assert np.allclose(f1('whitespace', 'E5', .5), eq) and np.allclose(f1('whitespace', 'E5', .25), sel) and np.allclose(f1('prefix5', 'E5', .5), pre), 'the two runs disagree'
+for d in ('E5', 'BGE'):
+    for l in INPUTS:
+        put('4.5', f'F1, {d}, {l}: weight 0.25 minus 0.5', f1(l, d, .25)-f1(l, d, .5), T, True)
+        if l != 'whitespace': put('4.5', f'F1, {d}: interaction, whitespace minus {l}', inter(f1, l, d), T, True)
+for k in SEEDS:
+    g1 = lambda l, a: 100*ex[f'{l}|E5|{a}#f1_{k}'].to_numpy(); put('4.5', f'F1, E5: interaction, whitespace minus prefix5, reader seed {k}', ((g1('whitespace', .25)-g1('whitespace', .5))-(g1('prefix5', .25)-g1('prefix5', .5))).mean())
+STEPS = {'whitespace tuned': (hit('whitespace', 'E5', .25), sel), 'punctuation removed': (hit('punct', 'E5', .5), f1('punct', 'E5', .5)), 'Turkish casing': (hit('turkish', 'E5', .5), f1('turkish', 'E5', .5)), 'Snowball': (hit('snowball', 'E5', .5), f1('snowball', 'E5', .5)),
+         'prefix': (hit('prefix5', 'E5', .5), pre), 'prefix BGE-M3 tuned': (hit('prefix5', 'BGE', .25), f1('prefix5', 'BGE', .25)), 'prefix three passages': (None, F1('clean|selected top-3')), 'annotated passage': (None, F1('gold')),
+         **{f'reranked {l} {a}': (rh(l, a), rf(l, a)) for l in ('whitespace', 'punct', 'prefix5', 'snowball') for a in (.25, .5)}}
+h0 = hit('whitespace', 'E5', .5)
+for k, (h, f) in STEPS.items():
+    put('4.7', f'step, F1 level: {k}', f.mean()); put('4.7', f'step, F1 minus whitespace equal: {k}', f-eq, T, True)
+    if h is not None: put('4.7', f'step, R@1 level: {k}', h.mean()); put('4.7', f'step, R@1 minus whitespace equal: {k}', h-h0, T, True)
+put('4.7', 'F1, E5, equal weights, prefix minus punctuation removed', pre-f1('punct', 'E5', .5), T, True); put('4.7', 'F1, E5, equal weights, prefix minus Snowball', pre-f1('snowball', 'E5', .5), T, True)
+put('4.7', 'F1, BGE-M3, prefix equal minus whitespace tuned', f1('prefix5', 'BGE', .5)-f1('whitespace', 'BGE', .25), T, True)
+for a in (.25, .5):
+    for l in ('punct', 'prefix5', 'snowball'): put('4.7', f'F1, reranked, weight {a}, {l} minus whitespace', rf(l, a)-rf('whitespace', a), T, True)
+for l in ('whitespace', 'punct', 'prefix5', 'snowball'): put('4.7', f'F1, reranked, {l}, weight 0.25 minus 0.5', rf(l, .25)-rf(l, .5), T, True)
+x = inter(f1, 'prefix5', 'E5'); loo = [x[g != k].mean() for k in np.unique(g)]; m = np.bincount(T.g, x, T.G)/np.bincount(T.g); lo, hi = np.percentile(T.W @ m/T.G, [2.5, 97.5])
+put('4.8', 'F1 interaction with prefix, E5, leave one group out, minimum', min(loo)); put('4.8', 'F1 interaction with prefix, E5, leave one group out, maximum', max(loo)); rows.append(('4.8', 'F1 interaction with prefix, E5, equal weight per group', m.mean(), lo, hi, None))
+for d in ('E5', 'BGE'): put('4.8', f'F1 interaction with prefix, {d}, new passages only', inter(f1, 'prefix5', d)[new], N)
+for d in ('E5', 'BGE'):
+    for l in INPUTS:
+        for nm, f in (('F1', xf), ('R@1', xh)):
+            put('4.9', f'XQuAD-TR, {nm}, {d}, {l}: weight 0.25 minus 0.5', f(l, d, .25)-f(l, d, .5), X, True)
+            if l != 'whitespace': put('4.9', f'XQuAD-TR, {nm}, {d}: interaction, whitespace minus {l}', inter(f, l, d), X, True)
+        put('4.9', f'XQuAD-TR, {d}, {l}: BM25 alone minus dense alone', xh(l, d, 1.0).mean()-xh(l, d, 0.0).mean())
 
 out = pd.DataFrame(rows, columns=['section', 'statistic', 'estimate', 'ci_low', 'ci_high', 'p']); out.round(4).to_csv(R/'additional_statistics.csv', index=False)
 pd.set_option('display.width', 200, 'display.max_colwidth', 90); print(out.round(3).to_string(index=False, na_rep=''))

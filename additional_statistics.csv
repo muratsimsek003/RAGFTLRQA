@@ -158,3 +158,148 @@ section,statistic,estimate,ci_low,ci_high,p
 4.9,"XQuAD-TR, BM25 alone, snowball minus whitespace",14.0336,11.6379,16.7697,
 4.9,"XQuAD-TR F1, tuned minus equal, whitespace",4.2743,3.1804,5.457,
 4.9,"XQuAD-TR F1, prefix equal minus whitespace equal",5.7258,4.4916,7.0113,
+4.5,"F1, E5, whitespace: weight 0.25 minus 0.5",1.5228,0.2651,2.8693,0.0207
+4.5,"F1, E5, punct: weight 0.25 minus 0.5",0.1671,-1.1562,1.5382,0.8117
+4.5,"F1, E5: interaction, whitespace minus punct",1.3557,0.0685,2.6498,0.0456
+4.5,"F1, E5, turkish: weight 0.25 minus 0.5",-0.0261,-1.2632,1.2797,0.968
+4.5,"F1, E5: interaction, whitespace minus turkish",1.5489,0.3463,2.7937,0.0158
+4.5,"F1, E5, prefix5: weight 0.25 minus 0.5",-0.9731,-2.1717,0.2359,0.1291
+4.5,"F1, E5: interaction, whitespace minus prefix5",2.4959,1.0278,3.9444,0.0014
+4.5,"F1, E5, snowball: weight 0.25 minus 0.5",-0.6867,-1.7984,0.4602,0.2436
+4.5,"F1, E5: interaction, whitespace minus snowball",2.2095,0.8479,3.6021,0.0032
+4.5,"F1, BGE, whitespace: weight 0.25 minus 0.5",3.6114,2.403,4.9089,0.0001
+4.5,"F1, BGE, punct: weight 0.25 minus 0.5",0.7719,-0.4898,2.0376,0.2389
+4.5,"F1, BGE: interaction, whitespace minus punct",2.8395,1.754,3.9401,0.0001
+4.5,"F1, BGE, turkish: weight 0.25 minus 0.5",0.9098,-0.3346,2.0831,0.1446
+4.5,"F1, BGE: interaction, whitespace minus turkish",2.7016,1.5991,3.8809,0.0001
+4.5,"F1, BGE, prefix5: weight 0.25 minus 0.5",-0.0517,-1.1787,1.0914,0.9333
+4.5,"F1, BGE: interaction, whitespace minus prefix5",3.6632,2.361,4.9691,0.0001
+4.5,"F1, BGE, snowball: weight 0.25 minus 0.5",0.5872,-0.634,1.8268,0.3643
+4.5,"F1, BGE: interaction, whitespace minus snowball",3.0242,1.7863,4.3006,0.0001
+4.5,"F1, E5: interaction, whitespace minus prefix5, reader seed 13",2.4853,,,
+4.5,"F1, E5: interaction, whitespace minus prefix5, reader seed 42",2.5443,,,
+4.5,"F1, E5: interaction, whitespace minus prefix5, reader seed 123",2.4582,,,
+4.7,"step, F1 level: whitespace tuned",48.2426,,,
+4.7,"step, F1 minus whitespace equal: whitespace tuned",1.5228,0.2651,2.8693,0.0207
+4.7,"step, R@1 level: whitespace tuned",55.5355,,,
+4.7,"step, R@1 minus whitespace equal: whitespace tuned",2.0457,0.3486,3.914,0.0243
+4.7,"step, F1 level: punctuation removed",49.6756,,,
+4.7,"step, F1 minus whitespace equal: punctuation removed",2.9559,1.3232,4.5208,0.0013
+4.7,"step, R@1 level: punctuation removed",55.8965,,,
+4.7,"step, R@1 minus whitespace equal: punctuation removed",2.4067,0.0,4.6841,0.0604
+4.7,"step, F1 level: Turkish casing",49.6122,,,
+4.7,"step, F1 minus whitespace equal: Turkish casing",2.8925,1.3756,4.4017,0.0014
+4.7,"step, R@1 level: Turkish casing",56.077,,,
+4.7,"step, R@1 minus whitespace equal: Turkish casing",2.5872,0.3233,4.7443,0.032
+4.7,"step, F1 level: Snowball",51.0252,,,
+4.7,"step, F1 minus whitespace equal: Snowball",4.3055,2.7147,5.8826,0.0001
+4.7,"step, R@1 level: Snowball",58.3032,,,
+4.7,"step, R@1 minus whitespace equal: Snowball",4.8135,2.5143,7.0339,0.0002
+4.7,"step, F1 level: prefix",51.1156,,,
+4.7,"step, F1 minus whitespace equal: prefix",4.3958,2.5988,6.0858,0.0002
+4.7,"step, R@1 level: prefix",58.4838,,,
+4.7,"step, R@1 minus whitespace equal: prefix",4.994,2.2975,7.5804,0.0007
+4.7,"step, F1 level: prefix BGE-M3 tuned",52.4237,,,
+4.7,"step, F1 minus whitespace equal: prefix BGE-M3 tuned",5.704,3.8324,7.6118,0.0001
+4.7,"step, R@1 level: prefix BGE-M3 tuned",59.5066,,,
+4.7,"step, R@1 minus whitespace equal: prefix BGE-M3 tuned",6.0168,3.1692,8.889,0.0002
+4.7,"step, F1 level: prefix three passages",54.1714,,,
+4.7,"step, F1 minus whitespace equal: prefix three passages",7.4517,5.6743,9.2096,0.0001
+4.7,"step, F1 level: annotated passage",67.074,,,
+4.7,"step, F1 minus whitespace equal: annotated passage",20.3543,17.0645,23.5722,0.0001
+4.7,"step, F1 level: reranked whitespace 0.25",59.9468,,,
+4.7,"step, F1 minus whitespace equal: reranked whitespace 0.25",13.227,10.4921,15.8387,0.0001
+4.7,"step, R@1 level: reranked whitespace 0.25",68.4717,,,
+4.7,"step, R@1 minus whitespace equal: reranked whitespace 0.25",14.9819,9.937,19.0218,0.0001
+4.7,"step, F1 level: reranked whitespace 0.5",59.1673,,,
+4.7,"step, F1 minus whitespace equal: reranked whitespace 0.5",12.4476,9.8338,14.877,0.0001
+4.7,"step, R@1 level: reranked whitespace 0.5",67.4489,,,
+4.7,"step, R@1 minus whitespace equal: reranked whitespace 0.5",13.9591,9.0055,17.9796,0.0001
+4.7,"step, F1 level: reranked punct 0.25",59.9656,,,
+4.7,"step, F1 minus whitespace equal: reranked punct 0.25",13.2458,10.5437,15.8165,0.0001
+4.7,"step, R@1 level: reranked punct 0.25",68.5921,,,
+4.7,"step, R@1 minus whitespace equal: reranked punct 0.25",15.1023,10.0791,19.1442,0.0001
+4.7,"step, F1 level: reranked punct 0.5",59.6486,,,
+4.7,"step, F1 minus whitespace equal: reranked punct 0.5",12.9289,10.3038,15.405,0.0001
+4.7,"step, R@1 level: reranked punct 0.5",68.4116,,,
+4.7,"step, R@1 minus whitespace equal: reranked punct 0.5",14.9218,9.9232,18.986,0.0001
+4.7,"step, F1 level: reranked prefix5 0.25",60.0975,,,
+4.7,"step, F1 minus whitespace equal: reranked prefix5 0.25",13.3778,10.6383,15.9754,0.0001
+4.7,"step, R@1 level: reranked prefix5 0.25",68.5319,,,
+4.7,"step, R@1 minus whitespace equal: reranked prefix5 0.25",15.0421,10.0131,19.099,0.0001
+4.7,"step, F1 level: reranked prefix5 0.5",59.8559,,,
+4.7,"step, F1 minus whitespace equal: reranked prefix5 0.5",13.1362,10.4629,15.6983,0.0001
+4.7,"step, R@1 level: reranked prefix5 0.5",68.5921,,,
+4.7,"step, R@1 minus whitespace equal: reranked prefix5 0.5",15.1023,10.0606,19.1716,0.0001
+4.7,"step, F1 level: reranked snowball 0.25",59.9569,,,
+4.7,"step, F1 minus whitespace equal: reranked snowball 0.25",13.2371,10.5137,15.8385,0.0001
+4.7,"step, R@1 level: reranked snowball 0.25",68.4717,,,
+4.7,"step, R@1 minus whitespace equal: reranked snowball 0.25",14.9819,9.9591,19.011,0.0001
+4.7,"step, F1 level: reranked snowball 0.5",60.0251,,,
+4.7,"step, F1 minus whitespace equal: reranked snowball 0.5",13.3053,10.5778,15.9159,0.0001
+4.7,"step, R@1 level: reranked snowball 0.5",68.5319,,,
+4.7,"step, R@1 minus whitespace equal: reranked snowball 0.5",15.0421,9.9705,19.1005,0.0001
+4.7,"F1, E5, equal weights, prefix minus punctuation removed",1.44,0.3855,2.4408,0.0093
+4.7,"F1, E5, equal weights, prefix minus Snowball",0.0904,-0.8027,0.8874,0.8374
+4.7,"F1, BGE-M3, prefix equal minus whitespace tuned",1.3657,-0.1373,2.8236,0.0859
+4.7,"F1, reranked, weight 0.25, punct minus whitespace",0.0188,-0.1433,0.1592,1.0
+4.7,"F1, reranked, weight 0.25, prefix5 minus whitespace",0.1507,-0.1186,0.4243,0.2914
+4.7,"F1, reranked, weight 0.25, snowball minus whitespace",0.0101,-0.2208,0.2146,0.9512
+4.7,"F1, reranked, weight 0.5, punct minus whitespace",0.4813,0.0719,0.9663,0.0253
+4.7,"F1, reranked, weight 0.5, prefix5 minus whitespace",0.6886,0.2719,1.1731,0.0015
+4.7,"F1, reranked, weight 0.5, snowball minus whitespace",0.8577,0.4062,1.3709,0.0002
+4.7,"F1, reranked, whitespace, weight 0.25 minus 0.5",0.7795,0.3263,1.3675,0.0001
+4.7,"F1, reranked, punct, weight 0.25 minus 0.5",0.3169,-0.0859,0.8321,0.2227
+4.7,"F1, reranked, prefix5, weight 0.25 minus 0.5",0.2416,-0.0833,0.7431,0.378
+4.7,"F1, reranked, snowball, weight 0.25 minus 0.5",-0.0682,-0.3215,0.1552,0.6219
+4.8,"F1 interaction with prefix, E5, leave one group out, minimum",2.2623,,,
+4.8,"F1 interaction with prefix, E5, leave one group out, maximum",2.7451,,,
+4.8,"F1 interaction with prefix, E5, equal weight per group",2.7251,0.6793,5.2862,
+4.8,"F1 interaction with prefix, E5, new passages only",3.9067,0.0514,7.0515,
+4.8,"F1 interaction with prefix, BGE, new passages only",3.0992,-2.4664,9.0764,
+4.9,"XQuAD-TR, F1, E5, whitespace: weight 0.25 minus 0.5",4.2743,3.1804,5.457,0.0001
+4.9,"XQuAD-TR, R@1, E5, whitespace: weight 0.25 minus 0.5",6.9748,5.3587,8.6491,0.0001
+4.9,"XQuAD-TR, E5, whitespace: BM25 alone minus dense alone",-16.3866,,,
+4.9,"XQuAD-TR, F1, E5, punct: weight 0.25 minus 0.5",1.9646,1.1308,2.821,0.0001
+4.9,"XQuAD-TR, F1, E5: interaction, whitespace minus punct",2.3097,1.3086,3.4591,0.0001
+4.9,"XQuAD-TR, R@1, E5, punct: weight 0.25 minus 0.5",3.0252,1.773,4.2993,0.0001
+4.9,"XQuAD-TR, R@1, E5: interaction, whitespace minus punct",3.9496,2.5316,5.5259,0.0001
+4.9,"XQuAD-TR, E5, punct: BM25 alone minus dense alone",-7.9832,,,
+4.9,"XQuAD-TR, F1, E5, turkish: weight 0.25 minus 0.5",2.1041,1.2266,3.012,0.0001
+4.9,"XQuAD-TR, F1, E5: interaction, whitespace minus turkish",2.1702,1.0885,3.3434,0.0002
+4.9,"XQuAD-TR, R@1, E5, turkish: weight 0.25 minus 0.5",3.5294,2.249,4.8417,0.0001
+4.9,"XQuAD-TR, R@1, E5: interaction, whitespace minus turkish",3.4454,1.9516,5.0542,0.0002
+4.9,"XQuAD-TR, E5, turkish: BM25 alone minus dense alone",-8.3193,,,
+4.9,"XQuAD-TR, F1, E5, prefix5: weight 0.25 minus 0.5",0.3637,-0.1895,0.8882,0.2186
+4.9,"XQuAD-TR, F1, E5: interaction, whitespace minus prefix5",3.9106,2.8358,5.1139,0.0001
+4.9,"XQuAD-TR, R@1, E5, prefix5: weight 0.25 minus 0.5",0.7563,0.0828,1.4286,0.067
+4.9,"XQuAD-TR, R@1, E5: interaction, whitespace minus prefix5",6.2185,4.531,8.0071,0.0001
+4.9,"XQuAD-TR, E5, prefix5: BM25 alone minus dense alone",0.084,,,
+4.9,"XQuAD-TR, F1, E5, snowball: weight 0.25 minus 0.5",0.9314,0.4457,1.4493,0.0008
+4.9,"XQuAD-TR, F1, E5: interaction, whitespace minus snowball",3.3429,2.276,4.587,0.0001
+4.9,"XQuAD-TR, R@1, E5, snowball: weight 0.25 minus 0.5",1.0084,0.2593,1.7227,0.0204
+4.9,"XQuAD-TR, R@1, E5: interaction, whitespace minus snowball",5.9664,4.3049,7.8547,0.0001
+4.9,"XQuAD-TR, E5, snowball: BM25 alone minus dense alone",-2.3529,,,
+4.9,"XQuAD-TR, F1, BGE, whitespace: weight 0.25 minus 0.5",4.3951,3.1539,5.7776,0.0001
+4.9,"XQuAD-TR, R@1, BGE, whitespace: weight 0.25 minus 0.5",7.1429,5.459,8.9985,0.0001
+4.9,"XQuAD-TR, BGE, whitespace: BM25 alone minus dense alone",-17.8151,,,
+4.9,"XQuAD-TR, F1, BGE, punct: weight 0.25 minus 0.5",2.1601,1.255,3.1866,0.0001
+4.9,"XQuAD-TR, F1, BGE: interaction, whitespace minus punct",2.235,1.3129,3.3214,0.0002
+4.9,"XQuAD-TR, R@1, BGE, punct: weight 0.25 minus 0.5",3.4454,2.0372,4.894,0.0001
+4.9,"XQuAD-TR, R@1, BGE: interaction, whitespace minus punct",3.6975,2.2506,5.3423,0.0001
+4.9,"XQuAD-TR, BGE, punct: BM25 alone minus dense alone",-9.4118,,,
+4.9,"XQuAD-TR, F1, BGE, turkish: weight 0.25 minus 0.5",2.0656,1.1341,3.146,0.0002
+4.9,"XQuAD-TR, F1, BGE: interaction, whitespace minus turkish",2.3295,1.3229,3.4594,0.0003
+4.9,"XQuAD-TR, R@1, BGE, turkish: weight 0.25 minus 0.5",3.4454,2.0909,4.9123,0.0001
+4.9,"XQuAD-TR, R@1, BGE: interaction, whitespace minus turkish",3.6975,2.16,5.4201,0.0002
+4.9,"XQuAD-TR, BGE, turkish: BM25 alone minus dense alone",-9.7479,,,
+4.9,"XQuAD-TR, F1, BGE, prefix5: weight 0.25 minus 0.5",0.7247,0.0793,1.3721,0.0399
+4.9,"XQuAD-TR, F1, BGE: interaction, whitespace minus prefix5",3.6704,2.3856,5.0678,0.0001
+4.9,"XQuAD-TR, R@1, BGE, prefix5: weight 0.25 minus 0.5",1.5966,0.5102,2.7028,0.0139
+4.9,"XQuAD-TR, R@1, BGE: interaction, whitespace minus prefix5",5.5462,3.9843,7.3211,0.0001
+4.9,"XQuAD-TR, BGE, prefix5: BM25 alone minus dense alone",-1.3445,,,
+4.9,"XQuAD-TR, F1, BGE, snowball: weight 0.25 minus 0.5",1.4098,0.6639,2.2154,0.0006
+4.9,"XQuAD-TR, F1, BGE: interaction, whitespace minus snowball",2.9853,1.9115,4.2427,0.0001
+4.9,"XQuAD-TR, R@1, BGE, snowball: weight 0.25 minus 0.5",1.6807,0.5068,2.8765,0.0154
+4.9,"XQuAD-TR, R@1, BGE: interaction, whitespace minus snowball",5.4622,3.7466,7.4713,0.0001
+4.9,"XQuAD-TR, BGE, snowball: BM25 alone minus dense alone",-3.7815,,,

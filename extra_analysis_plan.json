@@ -1,0 +1,13 @@
+{
+ "date_utc": "2026-12-23 21:51:36",
+ "status": "Exploratory. Added after the first results were known, in response to review comments. A rough estimate of the F1 interaction (about two points in the same direction) had been made from Recall@1 before this file was written.",
+ "main_question": "Is the F1 advantage of BM25 weight 0.25 over 0.5 larger with the whitespace split than with the five-character prefix (E5, one passage read)?",
+ "other_questions": [
+  "The same contrast for all five BM25 inputs and for BGE-M3",
+  "F1 intervals that repeat the weight selection",
+  "Reranking with BM25 input and weight varied separately",
+  "Fixed weights on XQuAD-TR for Recall@1 and F1",
+  "Matched terms, zero scores, overlap of the lists and z-score mixtures"
+ ],
+ "methods": "95% bootstrap intervals over document groups (10,000 draws, seed 20261223), two-sided sign-flip tests on groups, Holm adjustment over the eight F1 interaction tests."
+}
