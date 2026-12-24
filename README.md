@@ -1,6 +1,6 @@
-# Lexical preprocessing and fusion weight in hybrid retrieval for Turkish extractive question answering
+# Text Preprocessing Before Weight Tuning in Hybrid Retrieval for Turkish Extractive Question Answering
 
-Code and results for the study *Text Preprocessing Before Weight Tuning in Hybrid Retrieval for Turkish Extractive Question Answering* by Murat Şimşek ([ORCID 0000-0002-8648-3693](https://orcid.org/0000-0002-8648-3693)), Department of Artificial Intelligence Engineering, OSTIM Technical University, Ankara, Türkiye.
+Code and results for the study of this title by Murat Şimşek ([ORCID 0000-0002-8648-3693](https://orcid.org/0000-0002-8648-3693)), Department of Artificial Intelligence Engineering, OSTIM Technical University, Ankara, Türkiye.
 
 ## What the study asks
 
@@ -43,7 +43,7 @@ The interaction appeared again on XQuAD-TR: 3.91 points with E5 (2.84 to 5.11) a
 
 ## Status of the analyses
 
-Three expectations were written to `analysis_plan.json` before any mixture or answer on these partitions was computed. The first two held. The third held by construction, because the rule returned equal weighting for the truncated text. The F1 interaction, the intervals with repeated selection, the reranking design, the fixed weights on XQuAD-TR and the diagnostics were added after the first results were known. Their questions are in `extra_analysis_plan.json`. Of the 1662 test questions, 1468 had been part of an earlier analysis.
+Three expectations were written to `analysis_plan.json` before any mixture or answer on these partitions was computed. The first two held. The third held by construction, because the rule returned equal weighting for the truncated text. The F1 interaction, the intervals with repeated selection, the reranking design, the fixed weights on XQuAD-TR and the diagnostics were added after the first results were known. Their questions are in `extra_analysis_plan.json`. The expectations came from preliminary experiments with a larger question set that included 1468 of the 1662 test questions.
 
 ## Repository contents
 
@@ -63,7 +63,7 @@ bm25_inputs_and_languages.py     BM25 alone, Table 6 and Table A3 (CPU, under a 
 - `Turkish_QA_Clean_Final_Colab_v3_2_Fixed (1).ipynb`
 - `Turkish_QA_Clean_Colab_v3_3_85 (1).ipynb`
 
-`combined_data.json` joins the TQuAD training file with other question records, some of unrecorded origin. It served only to mark the test questions that had been part of the earlier analysis (`test_questions_in_earlier_collection.csv`).
+`combined_data.json` joins the TQuAD training file with other question records, some of unrecorded origin. It served only to mark the test questions that had been part of the preliminary experiments (`test_questions_in_earlier_collection.csv`).
 
 ## Data
 
@@ -136,7 +136,7 @@ Reader settings: 384 tokens, stride 128, batch size 8, learning rate 3e-5, weigh
 | `xquad_languages_bm25.csv` | BM25 with and without punctuation in ten languages |
 | `test_per_question.csv.gz` | rank, first passage, exact match and F1 of every test question under every system |
 | `test_question_profile.csv.gz`, `xquad_per_question.csv.gz` | question types and overlap, XQuAD-TR results by question |
-| `test_questions_in_earlier_collection.csv` | whether a test question or its passage was part of the earlier analysis |
+| `test_questions_in_earlier_collection.csv` | whether a test question or its passage was part of the preliminary experiments |
 | `predictions.csv.gz` | answers of the three readers, with the reference answer |
 | `rank_cubes.npz` | rank of the annotated passage for each weight, BM25 input and encoder |
 | `summary.json` | versions, model revisions, training logs and all tables in one file |
@@ -158,6 +158,8 @@ Files of the added analyses:
 | `extra_summary.json` | versions, model revisions and response time of the reranker |
 
 Names used in these files: `whitespace`, `punct`, `turkish`, `prefix5` and `snowball` are the five BM25 inputs. `raw` marks systems with the whitespace split, `clean` systems with the five-character prefix. `d_raw` and `d_clean` are differences from equal weighting with that input. Question identifiers such as `train-00042` give the file of TQuAD and the position of the record in it, counted from zero.
+
+**Two runs of the reranker.** For the whitespace split with weight 0.25, `D_fusion_methods.csv` (first notebook) counts 1137 first-rank hits and `C1_reranking_grid.csv` (second notebook) 1138. The scores were computed at half precision, and for one test question (`train-02438`) two nearly identical passages changed places. Exact match and F1 are the same. The paper reports the second notebook.
 
 ## Evaluation
 
