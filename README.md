@@ -56,15 +56,6 @@ draw_figures.py                  Figures 2 to 5, from the result files (CPU, sec
 bm25_inputs_and_languages.py     BM25 alone, Table 6 and Table A3 (CPU, under a minute)
 *.csv, *.csv.gz, *.npz, *.json   result files, listed below
 ```
-
-**Files of earlier work.** `combined_data.json` and the other three notebooks belong to earlier analyses. The study described here does not use them:
-
-- `Retrieval-Augmented Generation vs Fine-Tuning for Low-Resource Question Answering.ipynb`
-- `Turkish_QA_Clean_Final_Colab_v3_2_Fixed (1).ipynb`
-- `Turkish_QA_Clean_Colab_v3_3_85 (1).ipynb`
-
-`combined_data.json` joins the TQuAD training file with other question records, some of unrecorded origin. It served only to mark the test questions that had been part of the preliminary experiments (`test_questions_in_earlier_collection.csv`).
-
 ## Data
 
 The experiment uses [TQuAD](https://github.com/TQuad/turkish-nlp-qa-dataset), a Turkish reading comprehension dataset on Turkish and Islamic science history. The notebook downloads both files and checks their SHA-256 digests. The texts are not redistributed here.
