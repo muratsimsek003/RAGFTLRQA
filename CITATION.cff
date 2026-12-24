@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this code or these results, please cite this repository and the TQuAD dataset."
 type: software
-title: "Lexical preprocessing and fusion weight in hybrid retrieval for Turkish extractive question answering: code and results"
+title: "Text Preprocessing Before Weight Tuning in Hybrid Retrieval for Turkish Extractive Question Answering: code and results"
 version: 1.0.0
 authors:
   - family-names: "Şimşek"
