@@ -1,8 +1,7 @@
 cff-version: 1.2.0
-message: "If you use this code or these results, please cite this repository and the TQuAD dataset."
+message: "If you use this code or these results, please cite this repository and the TQuAD and XQuAD datasets."
 type: software
-title: "Text Preprocessing Before Weight Tuning in Hybrid Retrieval for Turkish Extractive Question Answering: code and results"
-version: 1.0.0
+title: "Lexical Preprocessing and Fusion Weights in Hybrid Retrieval for Question Answering across Ten Languages: code and results"
 authors:
   - family-names: "Şimşek"
     given-names: "Murat"
@@ -14,6 +13,8 @@ license: MIT
 keywords:
   - hybrid retrieval
   - Turkish question answering
+  - multilingual question answering
+  - XQuAD
   - BM25
   - dense retrieval
   - score fusion
@@ -24,3 +25,14 @@ references:
     authors:
       - name: "TQuAD contributors"
     url: "https://github.com/TQuad/turkish-nlp-qa-dataset"
+
+  - type: data
+    title: "XQuAD"
+    authors:
+      - family-names: "Artetxe"
+        given-names: "Mikel"
+      - family-names: "Ruder"
+        given-names: "Sebastian"
+      - family-names: "Yogatama"
+        given-names: "Dani"
+    url: "https://github.com/google-deepmind/xquad"

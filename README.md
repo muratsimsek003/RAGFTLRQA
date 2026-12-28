@@ -1,4 +1,4 @@
-# Text Preprocessing Before Weight Tuning in Hybrid Retrieval for Turkish Extractive Question Answering
+# Lexical Preprocessing and Fusion Weights in Hybrid Retrieval for Question Answering across Ten Languages
 
 Code and results for the study of this title by Murat Şimşek ([ORCID 0000-0002-8648-3693](https://orcid.org/0000-0002-8648-3693)), Department of Artificial Intelligence Engineering, OSTIM Technical University, Ankara, Türkiye.
 
@@ -12,7 +12,43 @@ S(q, d) = α · BM25(q, d) + (1 − α) · E(q, d),
 
 selects the BM25 weight α on validation questions with passage identifiers only, and compares it with equal weighting (α = 0.5) on unseen documents. Three Turkish BERT readers extract the answers. The main question is how the preparation of the BM25 text changes the gain from tuning the weight.
 
-## Main results
+## Ten-language comparison
+
+The Turkish validation study selects weights. The multilingual comparison evaluates two fixed BM25 weights on 1190 aligned XQuAD questions in ten languages. Each version uses its own 240 passages. All versions share 48 source articles, so the bootstrap draws an article for all languages together. The Turkish version reuses XQuAD-TR. Turkish-only results use a different reader, answer normalization and tie protocol.
+
+### Main answer scores
+
+Mean token F1 across the ten languages with multilingual E5 and XLM-R, in points.
+
+| BM25 input | Weight 0.50 | Weight 0.25 | Difference |
+|---|---:|---:|---:|
+| Whitespace | 65.42 | 69.23 | +3.81 |
+| Punctuation removed | 68.85 | 70.19 | +1.34 |
+
+The difference between the two gains is 2.47 points (95% article bootstrap interval 1.95 to 3.03). It is 2.45 without Turkish. At equal weights, removing punctuation adds 3.43 points. Lowering the weight and removing punctuation together add 4.77. Figures use unrounded values for differences.
+
+### Reproduce the multilingual tables
+
+Run `python multilingual/verify_all.py` to check the 390 configurations and 1170 contrasts, reproduce the absolute scores and XQuAD-TR ceiling analysis, and compare the English source with the SQuAD splits. The script checks all four regenerated files before writing them to `multilingual/verified_outputs/`. It requires Python 3.11+, NumPy and pandas. For offline verification, use `--cache PATH` with the five data files listed in [the replication notes](multilingual/README.txt). Otherwise the overlap check downloads the missing data.
+
+The [multilingual directory](multilingual/) contains the [replication notebook](multilingual/replicate.ipynb), [original local plan](multilingual/analysis_plan.json), [runtime information](multilingual/summary.json), [all 390 configurations](multilingual/all_weights.csv), [1170 contrasts](multilingual/contrasts.csv), and [question-level results](multilingual/per_question.csv.gz). The original plan was written after the Turkish analyses and the preliminary multilingual BM25 results were known. The additional ceiling and overlap checks are post hoc.
+
+With Python 3.11 or later, NumPy, pandas and Matplotlib installed, run the following commands from the repository root. The first four require no model downloads and run on CPU.
+
+```bash
+python multilingual/check_results.py
+python multilingual/make_tables.py
+python multilingual/draw_languages.py
+python multilingual/check_ceiling.py
+```
+
+- [Absolute scores](multilingual/absolute_scores.csv) and [Table 12 in LaTeX](multilingual/absolute_scores.tex) report both encoders and readers at the two weights. The CSV also includes retrieval scores. The LaTeX fragment uses the MDPI document class.
+- [Figure 6](multilingual/fig_languages.pdf) uses paired differences and article bootstrap limits. The language p values use Holm adjustment.
+- [XQuAD-TR ceiling check](multilingual/ceiling_xquad_tr.csv) divides the change in first-rank hits by the number of misses at 0.50. It uses the Turkish study files, not the multilingual reader results.
+- [Exact overlap counts](multilingual/split_overlap.csv) compare English XQuAD with the official SQuAD 1.1 and 2.0 files. Running `python multilingual/check_overlap.py` downloads the original data. No exact English XQuAD passage or question identifier occurred in either SQuAD training file. One question string recurred with different context. The SQuAD 2.0 development file shares 817 question identifiers. This comparison does not audit pretraining.
+- [Replication notes and model cards](multilingual/README.txt) explain how to rerun inference, score answers and interpret the files. Multilingual F1 uses punctuation removal in answer normalization. A separate sensitivity check retains punctuation.
+
+## Turkish results
 
 Data: TQuAD, 8361 questions on 2058 passages. Test set: 1662 questions from 109 document groups. F1 values are means over three reader seeds, intervals are 95% bootstrap intervals over document groups.
 
@@ -47,13 +83,15 @@ Three expectations were written to `analysis_plan.json` before any mixture or an
 
 ## Repository contents
 
+The files below are the Turkish workflow. The multilingual replication is in a separate directory.
+
 ```
 README.md, LICENSE, CITATION.cff, requirements.txt
 tquad_experiment.ipynb           the experiment (GPU)
 tquad_added_analyses.ipynb       the added analyses, run after the first notebook (GPU)
 additional_statistics.py         further statistics of the paper, from the result files (CPU, seconds)
 draw_figures.py                  Figures 2 to 5, from the result files (CPU, seconds)
-bm25_inputs_and_languages.py     BM25 alone, Table 6 and Table A3 (CPU, under a minute)
+bm25_inputs_and_languages.py     BM25 alone, Table 6 and preliminary multilingual estimates
 *.csv, *.csv.gz, *.npz, *.json   result files, listed below
 ```
 ## Data
@@ -73,7 +111,7 @@ The experiment uses [TQuAD](https://github.com/TQuad/turkish-nlp-qa-dataset), a 
 
 [XQuAD](https://github.com/google-deepmind/xquad) is used as an external collection and is downloaded from its own repository.
 
-## How to run
+## Running the Turkish experiments
 
 **Check the reported statistics (no model, no download)**
 
@@ -96,7 +134,7 @@ python bm25_inputs_and_languages.py data
 
 The reported runs used an NVIDIA A100 GPU, Python 3.13.18, PyTorch 2.14.1, Transformers 4.57.6 and Sentence Transformers 5.7.0. On other hardware the retrained readers can differ slightly.
 
-## Models
+## Turkish experiment models
 
 | Role | Model | Revision |
 |---|---|---|
@@ -108,7 +146,7 @@ The reported runs used an NVIDIA A100 GPU, Python 3.13.18, PyTorch 2.14.1, Trans
 
 Reader settings: 384 tokens, stride 128, batch size 8, learning rate 3e-5, weight decay 0.01, two epochs, checkpoint with the lowest validation loss. BM25 settings: `rank-bm25` 0.2.2 with k1 = 1.5, b = 0.75, epsilon = 0.25.
 
-## Result files
+## Turkish result files
 
 | File | Content |
 |---|---|
@@ -124,7 +162,7 @@ Reader settings: 384 tokens, stride 128, batch size 8, learning rate 3e-5, weigh
 | `G_xquad_tr.csv` | transfer to XQuAD-TR |
 | `H_question_profiles.csv` | results by question type and lexical overlap |
 | `additional_statistics.csv` | output of `additional_statistics.py`: direct comparisons, sensitivity checks, interactions in Recall@1 and F1 |
-| `xquad_languages_bm25.csv` | BM25 with and without punctuation in ten languages |
+| `xquad_languages_bm25.csv` | preliminary BM25-only estimates. Use the output of multilingual/check_results.py for Table A3 |
 | `test_per_question.csv.gz` | rank, first passage, exact match and F1 of every test question under every system |
 | `test_question_profile.csv.gz`, `xquad_per_question.csv.gz` | question types and overlap, XQuAD-TR results by question |
 | `test_questions_in_earlier_collection.csv` | whether a test question or its passage was part of the preliminary experiments |
@@ -152,7 +190,7 @@ Names used in these files: `whitespace`, `punct`, `turkish`, `prefix5` and `snow
 
 **Two runs of the reranker.** For the whitespace split with weight 0.25, `D_fusion_methods.csv` (first notebook) counts 1137 first-rank hits and `C1_reranking_grid.csv` (second notebook) 1138. The scores were computed at half precision, and for one test question (`train-02438`) two nearly identical passages changed places. Exact match and F1 are the same. The paper reports the second notebook.
 
-## Evaluation
+## Turkish evaluation
 
 - **Recall@k:** share of questions whose annotated passage is among the first k results. A passage is identified by the SHA-256 digest of its exact text.
 - **Exact match and token F1:** computed after casefolding and whitespace normalization, with punctuation kept, against the first reference answer.
@@ -160,7 +198,7 @@ Names used in these files: `whitespace`, `punct`, `turkish`, `prefix5` and `snow
 
 ## License
 
-- **Code** (notebook and scripts): MIT, see `LICENSE`.
+- **Code** (notebooks and scripts): MIT, see `LICENSE`.
 - **Result files:** CC BY 4.0. Question titles, reference answers and extracted answers come from TQuAD and stay under the terms of their source. The TQuAD repository states no license.
 - **XQuAD:** CC BY-SA 4.0, not redistributed here.
 

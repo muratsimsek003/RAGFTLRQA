@@ -1,0 +1,44 @@
+\begin{table}[H]
+\caption{Absolute token F1 (\%) by language on XQuAD. Each panel uses one dense encoder. The column headings give the BM25 weight. Each cell averages the same 1190 questions in the indicated language.\label{tab:absolutefive}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\fulllength}{lCCCCCCCC}
+\toprule
+& \multicolumn{4}{c}{\textbf{XLM-R}} & \multicolumn{4}{c}{\textbf{mDeBERTa}}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+& \multicolumn{2}{c}{Whitespace} & \multicolumn{2}{c}{Punctuation removed} & \multicolumn{2}{c}{Whitespace} & \multicolumn{2}{c}{Punctuation removed}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+\textbf{Language} & 0.50 & 0.25 & 0.50 & 0.25 & 0.50 & 0.25 & 0.50 & 0.25\\
+\midrule
+\multicolumn{9}{l}{\textbf{E5}}\\
+Russian & 60.22 & 69.12 & 66.72 & 69.86 & 62.94 & 72.96 & 70.31 & 73.80\\
+German & 64.91 & 69.91 & 70.05 & 71.39 & 70.71 & 76.28 & 75.98 & 77.87\\
+Greek & 60.41 & 65.55 & 65.40 & 66.92 & 65.22 & 70.69 & 70.44 & 72.10\\
+Arabic & 56.97 & 61.57 & 61.01 & 62.84 & 62.48 & 67.69 & 67.02 & 69.08\\
+Turkish & 61.01 & 65.76 & 64.74 & 66.78 & 65.18 & 70.98 & 69.38 & 71.90\\
+English & 76.88 & 79.68 & 80.01 & 80.58 & 79.16 & 81.86 & 82.50 & 82.83\\
+Spanish & 69.64 & 72.23 & 72.22 & 73.02 & 73.41 & 75.99 & 76.00 & 76.83\\
+Romanian & 69.40 & 72.56 & 72.51 & 74.30 & 72.19 & 75.95 & 75.68 & 77.58\\
+Hindi & 63.49 & 64.37 & 64.23 & 64.43 & 67.66 & 68.71 & 68.47 & 68.92\\
+Vietnamese & 71.28 & 71.59 & 71.61 & 71.75 & 70.23 & 70.34 & 70.41 & 70.68\\
+\midrule
+\textbf{Mean} & 65.42 & 69.23 & 68.85 & 70.19 & 68.92 & 73.15 & 72.62 & 74.16\\
+\midrule
+\multicolumn{9}{l}{\textbf{BGE-M3}}\\
+Russian & 60.16 & 69.63 & 66.53 & 70.44 & 63.07 & 73.58 & 70.16 & 74.73\\
+German & 65.17 & 70.57 & 70.24 & 71.78 & 70.98 & 76.86 & 76.33 & 78.04\\
+Greek & 61.16 & 67.05 & 66.11 & 67.64 & 65.75 & 72.00 & 70.89 & 73.01\\
+Arabic & 57.26 & 61.85 & 61.46 & 62.71 & 62.83 & 67.81 & 67.37 & 68.98\\
+Turkish & 61.58 & 66.66 & 65.06 & 67.88 & 66.16 & 71.81 & 69.90 & 73.06\\
+English & 76.83 & 80.06 & 80.23 & 80.47 & 79.00 & 82.36 & 82.41 & 82.82\\
+Spanish & 69.39 & 72.40 & 72.17 & 72.98 & 73.05 & 75.81 & 75.57 & 76.24\\
+Romanian & 69.57 & 73.76 & 73.15 & 74.45 & 72.20 & 76.85 & 76.01 & 77.69\\
+Hindi & 63.61 & 64.36 & 64.11 & 64.64 & 67.79 & 68.67 & 68.19 & 68.94\\
+Vietnamese & 71.23 & 71.47 & 71.81 & 71.57 & 70.40 & 70.27 & 70.70 & 70.40\\
+\midrule
+\textbf{Mean} & 65.60 & 69.78 & 69.09 & 70.46 & 69.12 & 73.60 & 72.75 & 74.39\\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\noindent{\footnotesize Each mean gives equal weight to each language. Figure~\ref{fig:languages} uses unrounded values from the first four columns of the E5 panel. All five weights, other inputs, exact match and Recall@1 are available in the supplement.}
+\end{table}

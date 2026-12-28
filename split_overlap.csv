@@ -1,0 +1,6 @@
+file,titles,passages,ids,question_texts,passage_id_pairs,sha256,source
+dev-v1.1.json,48,240,1190,1187,1190,95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9,https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json
+train-v1.1.json,0,0,0,1,0,3527663986b8295af4f7fcdff1ba1ff3f72d07d61a20f487cb238a6ef92fd955,https://rajpurkar.github.io/SQuAD-explorer/dataset/train-v1.1.json
+dev-v2.0.json,35,173,817,817,817,80a5225e94905956a6446d296ca1093975c4d3b3260f1d6c8f68bc2ab77182d8,https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json
+train-v2.0.json,0,0,0,1,0,68dcfbb971bd3e96d5b46c7177b16c1a4e7d4bdef19fb204502738552dede002,https://rajpurkar.github.io/SQuAD-explorer/dataset/train-v2.0.json
+xquad.en.json,48,240,1190,1187,1190,e4c57d1c9143aaa1c5d265ba5987a65f4e69528d2a98f29d6e75019b10344f29,https://raw.githubusercontent.com/google-deepmind/xquad/master/xquad.en.json
